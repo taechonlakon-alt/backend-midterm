@@ -1,0 +1,98 @@
+############################################################
+# Flight CRUD Tests (REST Client)
+# Server: http://localhost:3000
+############################################################
+
+###
+GET http://localhost:3000/
+
+############################################################
+# C) CREATE
+############################################################
+
+###
+POST http://localhost:3000/flights
+Content-Type: application/json
+
+{
+  "FlightNumber": "TG201",
+  "Departure": "BKK",
+  "Arrival": "CNX",
+  "Date": "2026-01-17",
+  "Status": "Scheduled"
+}
+
+###
+POST http://localhost:3000/flights
+Content-Type: application/json
+
+{
+  "FlightNumber": "TG202",
+  "Departure": "BKK",
+  "Arrival": "HKT",
+  "Date": "2026-01-18",
+  "Status": "Delayed"
+}
+
+###
+POST http://localhost:3000/flights
+Content-Type: application/json
+
+{
+  "FlightNumber": "TG201",
+  "Departure": "BKK",
+  "Arrival": "NRT",
+  "Date": "2026-01-19",
+  "Status": "Scheduled"
+}
+
+############################################################
+# R) READ
+############################################################
+
+###
+GET http://localhost:3000/flights
+
+###
+GET http://localhost:3000/flights/6
+
+###
+GET http://localhost:3000/flights/9999
+
+############################################################
+# U) UPDATE
+############################################################
+
+###
+PUT http://localhost:3000/flights/7
+Content-Type: application/json
+
+{
+  "FlightNumber": "TG203",
+  "Departure": "BKK",
+  "Arrival": "CNX",
+  "Date": "2026-01-20",
+  "Status": "Completed"
+}
+
+###
+PUT http://localhost:3000/flights/9999
+Content-Type: application/json
+
+{
+  "FlightNumber": "TG999",
+  "Departure": "BKK",
+  "Arrival": "SIN",
+  "Date": "2026-01-21",
+  "Status": "Scheduled"
+}
+
+############################################################
+# D) DELETE
+############################################################
+
+###
+DELETE http://localhost:3000/flights/7
+
+###
+DELETE http://localhost:3000/flights/9999
